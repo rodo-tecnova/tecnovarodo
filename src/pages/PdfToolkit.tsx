@@ -122,7 +122,7 @@ function MergeTool() {
         pages.forEach((p) => merged.addPage(p));
       }
       const outBytes = await merged.save();
-      downloadBlob(new Blob([outBytes], { type: "application/pdf" }), "tecnova-unido.pdf");
+      downloadBlob(pdfBlob(outBytes), "tecnova-unido.pdf");
       setStatus("idle");
     } catch {
       setStatus("error");
@@ -205,7 +205,7 @@ function SplitTool() {
       pages.forEach((p) => out.addPage(p));
       const outBytes = await out.save();
       downloadBlob(
-        new Blob([outBytes], { type: "application/pdf" }),
+        pdfBlob(outBytes),
         `tecnova-paginas-${start}-${end}.pdf`
       );
       setStatus("idle");
@@ -333,4 +333,8 @@ function downloadBlob(blob: Blob, filename: string) {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+function pdfBlob(bytes: Uint8Array): Blob {
+  return new Blob([bytes as unknown as ArrayBuffer], { type: "application/pdf" });
 }
