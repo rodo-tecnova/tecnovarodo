@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Circle, CircleDot } from "lucide-react";
 import { products } from "../../data/products";
-
+ 
 export default function Products() {
   return (
     <section id="productos" className="mx-auto max-w-6xl px-6 py-24">
@@ -15,7 +16,7 @@ export default function Products() {
           El catálogo crece a medida que cada módulo queda listo.
         </p>
       </div>
-
+ 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {products.map((product, i) => (
           <motion.article
@@ -38,10 +39,10 @@ export default function Products() {
                 </span>
               )}
             </div>
-
+ 
             <h3 className="font-display text-xl font-semibold text-ink">{product.name}</h3>
             <p className="mt-2 text-sm text-muted">{product.description}</p>
-
+ 
             <ul className="mt-5 space-y-2 border-t border-line pt-5">
               {product.features.map((f) => (
                 <li key={f} className="font-mono text-xs text-muted">
@@ -49,9 +50,16 @@ export default function Products() {
                 </li>
               ))}
             </ul>
-
+ 
             <div className="mt-6">
-              {product.status === "in-development" ? (
+              {product.webPath ? (
+                <Link
+                  to={product.webPath}
+                  className="inline-block rounded-md border border-signal/40 px-4 py-2 font-mono text-xs text-signal transition-colors hover:bg-signal/10"
+                >
+                  Probar gratis (web)
+                </Link>
+              ) : product.status === "in-development" ? (
                 <a
                   href="#contacto"
                   className="inline-block rounded-md border border-accent/40 px-4 py-2 font-mono text-xs text-accent-soft transition-colors hover:bg-accent/10"
@@ -70,3 +78,4 @@ export default function Products() {
     </section>
   );
 }
+ 

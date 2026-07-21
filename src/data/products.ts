@@ -6,6 +6,7 @@ export interface Product {
   description: string;
   features: string[];
   status: ProductStatus;
+  webPath?: string;
 }
 
 export const products: Product[] = [
@@ -13,9 +14,10 @@ export const products: Product[] = [
     code: "TEC-PDF-01",
     name: "Tecnova PDF Toolkit",
     description:
-      "Unir, dividir, comprimir y proteger archivos PDF desde una interfaz simple de escritorio.",
+      "Unir, dividir, comprimir y proteger archivos PDF. Versión web gratuita disponible; versión de escritorio en desarrollo.",
     features: ["Unir / dividir", "Comprimir", "Proteger con contraseña", "Imágenes ↔ PDF"],
     status: "in-development",
+    webPath: "/pdf-toolkit",
   },
   {
     code: "TEC-QR-02",
